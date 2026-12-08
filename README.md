@@ -8,19 +8,6 @@ The one-time opening dataset was extracted from the uploaded Excel workbook with
 
 The live Supabase finance tables were reset on 8 November 2026, while preserving Supabase Auth identities and authorised workspace membership. No live spreadsheet connection exists: the opening records are ordinary database rows.
 
-| Organisation | Opening clients | Work entries | Invoices | Status |
-| --- | ---: | ---: | ---: | --- |
-| Kumar Aman | 1 (Elle India) | 31 | 8 | Active |
-| The Minimical Co. | 0 | 0 | 0 | Active |
-| Enchated Vows | 0 | 0 | 0 | Active |
-| Smilebox Studios | 0 | 0 | 0 | Dissolved |
-
-Kumar Aman's original invoice groups: 21 (₹4,000, paid), 43 (₹6,000, paid), 106 (₹16,500, paid), 160 (₹19,500, paid), 166 (₹3,000, paid), 180 (₹21,000, unpaid), 195 (₹12,000, unpaid), 220 (₹12,000, unpaid). Opening total invoiced: **₹94,000**. Marked settled: **₹49,000**. Opening balance: **₹45,000**. Historical paid statuses are stored separately from real payment transactions. Where the workbook does not supply a payment date or method, neither is fabricated.
-
-The separate note about a ₹2,000 Bridgerton discount that has not yet been adjusted is retained as a work-item note. An unknown work amount stays blank, not zero; the free/collaboration entry is not turned into an invoice. Invoice 220 retains its source issue date of 24 November 2026.
-
-The initial workbook import/reset is a deliberate **one-time operation** and is NOT replayed during deployment or from a file link. Financial records added or edited thereafter live in Supabase. Migration files contain schema and access controls, not the customer's private workbook contents.
-
 ## Organisation-specific workspace
 
 Switch between organisations using the organisation selector. Screens, records, invoice numbers, clients, documents, and import histories are scoped to the selected organisation. The interface offers overview, work, invoices, payments, clients, documents, reports, settings, responsive navigation, search and CSV exports.
@@ -56,14 +43,6 @@ npm test
 npm run build
 npm run dev
 ~~~
-
-Environment:
-
-- NEXT_PUBLIC_SUPABASE_URL
-- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-- SUPABASE_SERVICE_ROLE_KEY (server-only; never put in browser bundles)
-
-Run migrations in order, including **supabase/migrations/20261108000100_organisation_finance_and_one_click_import.sql** after the original tracker foundation. Supabase RLS and the private workspace membership helper protect business records. Administration still requires a valid authenticated workspace member.
 
 ## Verification & deployment status
 
